@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.O.N.I. — Tareas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR NAV -->
+    <nav class="sidebar">
+      <div class="sidebar-top">
+        <img src="img\Logo_sinfondo.png" alt="Logo" class="logo-img" />
+        <button class="nav-btn active" data-view="tareas" title="Tareas">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 10l2 2 4-4"/></svg>
+        </button>
+        <button class="nav-btn" data-view="habitos" title="Hábitos">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>
+        </button>
+        <button class="nav-btn" data-view="semana" title="Semana">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="16" height="12" rx="2"/><path d="M2 9h16M6 2v3M14 2v3M6 13h2M10 13h2"/></svg>
+        </button>
+        <button class="nav-btn" data-view="calendario" title="Calendario">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="theme-toggle" id="theme-toggle" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="3"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.93 4.93l1.41 1.41M13.66 13.66l1.41 1.41M4.93 15.07l1.41-1.41M13.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.5 12A7.5 7.5 0 0 1 8 2.5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>
+        </button>
+        <button class="nav-btn" data-view="ajustes" title="Ajustes">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="2.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.93 4.93l1.41 1.41M13.66 13.66l1.41 1.41M4.93 15.07l1.41-1.41M13.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- ===== VIEW: TAREAS ===== -->
+      <section class="view active" id="view-tareas">
+        <div class="view-header">
+          <div>
+            <h1 id="greeting">Buenos días<span class="dot">.</span></h1>
+            <p class="subtitle" id="date-today"></p>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+
+        <!-- ===== IA INPUT ===== -->
+        <div class="ai-input-card">
+          <div class="ai-input-row">
+            <span class="ai-icon">✦</span>
+            <input type="text" id="ai-prompt" class="ai-input"
+              placeholder='Dile a la IA qué añadir... "reunión con Juan el viernes a las 5"'
+              autocomplete="off" />
+            <button class="ai-btn" id="ai-btn" onclick="addTaskWithAI()">Añadir con IA</button>
+          </div>
+          <p class="ai-status" id="ai-status"></p>
+        </div>
+
+        <div class="form-card">
+          <input type="text" id="t-title" class="input-title" placeholder="Nueva tarea..." autocomplete="off" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="t-date">Fecha límite</label>
+              <input type="date" id="t-date" />
+            </div>
+            <div class="form-group">
+              <label for="t-time">Hora recordatorio</label>
+              <input type="time" id="t-time" />
+            </div>
+            <div class="form-group">
+              <label for="t-prio">Prioridad</label>
+              <select id="t-prio">
+                <option value="media">Media</option>
+                <option value="alta">Alta</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="t-repeat">Repetir</label>
+              <select id="t-repeat">
+                <option value="">No repetir</option>
+                <option value="daily">Cada día</option>
+                <option value="weekly">Cada semana</option>
+                <option value="monthly">Cada mes</option>
+              </select>
+            </div>
+            <button class="btn-add" onclick="addTask()">Añadir →</button>
+          </div>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="todas">Todas</button>
+          <button class="filter-btn" data-filter="hoy">Hoy</button>
+          <button class="filter-btn" data-filter="pendientes">Pendientes</button>
+          <button class="filter-btn" data-filter="hechas">Hechas</button>
+          <button class="filter-btn" data-filter="alta">Alta prioridad</button>
+          <button class="filter-btn" data-filter="vencidas">Vencidas</button>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+        <div id="empty-tasks" class="empty-state hidden">
+          <span class="empty-icon">○</span>
+          <p>Sin tareas aquí</p>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: HÁBITOS ===== -->
+      <section class="view" id="view-habitos">
+        <div class="view-header">
+          <div>
+            <h1>Hábitos<span class="dot">.</span></h1>
+            <p class="subtitle">Rutinas y hábitos diarios</p>
+          </div>
+          <button class="btn-secondary" onclick="openHabitModal()">+ Nuevo hábito</button>
+        </div>
+
+        <div class="habits-today">
+          <p class="section-label">HOY</p>
+          <ul id="habits-list" class="habits-list"></ul>
+          <div id="empty-habits" class="empty-state hidden">
+            <span class="empty-icon">○</span>
+            <p>Sin hábitos. Añade uno arriba.</p>
+          </div>
+        </div>
+
+        <div class="habits-streak-section">
+          <p class="section-label">RACHA ACTUAL</p>
+          <div id="streaks-list" class="streaks-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: SEMANA ===== -->
+      <section class="view" id="view-semana">
+        <div class="view-header">
+          <div>
+            <h1>Semana<span class="dot">.</span></h1>
+            <p class="subtitle" id="week-range-label"></p>
+          </div>
+          <div class="week-controls">
+            <div class="range-group">
+              <label for="week-from">Desde</label>
+              <input type="date" id="week-from" />
+            </div>
+            <div class="range-group">
+              <label for="week-to">Hasta</label>
+              <input type="date" id="week-to" />
+            </div>
+            <button class="btn-secondary" onclick="weekThisWeek()">Esta semana</button>
+            <button class="btn-secondary" onclick="weekNext7()">Próx. 7 días</button>
+          </div>
+        </div>
+
+        <div class="week-timeline" id="week-timeline"></div>
+      </section>
+
+      <!-- ===== VIEW: CALENDARIO ===== -->
+      <section class="view" id="view-calendario">
+        <div class="view-header">
+          <div>
+            <h1>Calendario<span class="dot">.</span></h1>
+            <p class="subtitle" id="cal-month-label"></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn-icon" onclick="calPrev()">←</button>
+            <button class="btn-icon" onclick="calNext()">→</button>
+            <button class="btn-secondary" onclick="exportToGoogleCalendar()">Exportar a Google Cal</button>
+          </div>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="cal-detail" id="cal-detail">
+          <p class="section-label" id="cal-detail-label">Selecciona un día</p>
+          <ul id="cal-detail-list" class="task-list"></ul>
+          <div id="cal-empty" class="empty-state"><span class="empty-icon">○</span><p>Sin tareas este día</p></div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: AJUSTES ===== -->
+      <section class="view" id="view-ajustes">
+        <div class="view-header">
+          <div>
+            <h1>Ajustes<span class="dot">.</span></h1>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <p class="section-label">NOTIFICACIONES</p>
+          <div class="setting-row">
+            <div>
+              <p class="setting-title">Notificaciones del navegador</p>
+              <p class="setting-desc">Recibe alertas cuando una tarea venza</p>
+            </div>
+            <button class="btn-secondary" id="btn-notif" onclick="requestNotifications()">Activar</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <p class="section-label">GOOGLE CALENDAR</p>
+          <div class="setting-row">
+            <div>
+              <p class="setting-title">Exportar tareas</p>
+              <p class="setting-desc">Exporta tus tareas pendientes como eventos de Google Calendar (abre la URL de creación para cada tarea)</p>
+            </div>
+            <button class="btn-secondary" onclick="exportToGoogleCalendar()">Exportar</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <p class="section-label">DATOS</p>
+          <div class="setting-row">
+            <div>
+              <p class="setting-title">Exportar datos</p>
+              <p class="setting-desc">Descarga todas tus tareas y hábitos en JSON</p>
+            </div>
+            <button class="btn-secondary" onclick="exportData()">Descargar</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <p class="setting-title">Borrar todo</p>
+              <p class="setting-desc">Elimina todas las tareas y hábitos</p>
+            </div>
+            <button class="btn-danger" onclick="clearAll()">Borrar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL HÁBITO -->
+  <div class="modal-overlay hidden" id="habit-modal">
+    <div class="modal">
+      <h2>Nuevo hábito</h2>
+      <div class="form-group" style="margin-bottom:12px">
+        <label for="h-name">Nombre</label>
+        <input type="text" id="h-name" placeholder="Ej: Leer 20 min" />
+      </div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label for="h-time">Hora recordatorio</label>
+        <input type="time" id="h-time" />
+      </div>
+      <div class="form-group" style="margin-bottom:20px">
+        <label>Días de la semana</label>
+        <div class="days-picker" id="days-picker">
+          <button class="day-btn active" data-day="1">L</button>
+          <button class="day-btn active" data-day="2">M</button>
+          <button class="day-btn active" data-day="3">X</button>
+          <button class="day-btn active" data-day="4">J</button>
+          <button class="day-btn active" data-day="5">V</button>
+          <button class="day-btn" data-day="6">S</button>
+          <button class="day-btn" data-day="0">D</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeHabitModal()">Cancelar</button>
+        <button class="btn-add" onclick="addHabit()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
